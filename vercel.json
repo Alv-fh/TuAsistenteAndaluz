@@ -20,6 +20,36 @@
       "source": "/ayuda/procedimiento-6823/",
       "destination": "/ayuda/pensiones-no-contributivas-andalucia/",
       "permanent": true
+    },
+    {
+      "source": "/guia-renta-minima-andalucia.html",
+      "destination": "/ayuda/renta-minima-insercion-social-andalucia/",
+      "permanent": true
+    },
+    {
+      "source": "/guia-dependencia-discapacidad.html",
+      "destination": "/ayuda/dependencia-equivale-discapacidad/",
+      "permanent": true
+    },
+    {
+      "source": "/guia-deduccion-maternidad.html",
+      "destination": "/ayuda/deduccion-maternidad-100-euros/",
+      "permanent": true
+    },
+    {
+      "source": "/guia-cuidadoras-convenio.html",
+      "destination": "/ayuda/convenio-especial-cuidadores-no-profesionales/",
+      "permanent": true
+    },
+    {
+      "source": "/guia-complemento-hijos-pension.html",
+      "destination": "/ayuda/complemento-brecha-genero-pension/",
+      "permanent": true
+    },
+    {
+      "source": "/guia-viudedad.html",
+      "destination": "/ayuda/pension-viudedad/",
+      "permanent": true
     }
   ]
 }

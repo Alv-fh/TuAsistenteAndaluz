@@ -34,7 +34,7 @@ const SITIO = (process.env.SITE_URL || 'https://tuasistenteandaluz.es').replace(
 const NOMBRE = 'TuAsistenteAndaluz';
 // Páginas legales escritas a mano en public/legal/<slug>/index.html (el generador no las crea ni las borra)
 const PAGINAS_LEGALES = ['aviso-legal', 'privacidad', 'cookies', 'quienes-somos'];
-const DOMINIOS_OFICIALES = ['juntadeandalucia.es', 'boe.es', 'sepe.es', 'sepe.gob.es', 'seg-social.es', 'prestaciones.seg-social.es', 'sede.agenciatributaria.gob.es', 'sede.mscbs.gob.es', 'bonosocial.gob.es', 'miteco.gob.es', 'www.miteco.gob.es'];
+const DOMINIOS_OFICIALES = ['juntadeandalucia.es', 'boe.es', 'sepe.es', 'sepe.gob.es', 'seg-social.es', 'prestaciones.seg-social.es', 'sede.agenciatributaria.gob.es', 'sede.mscbs.gob.es', 'bonosocial.gob.es', 'miteco.gob.es', 'www.miteco.gob.es', 'seg-social.gob.es', 'lamoncloa.gob.es'];
 
 const COLUMNAS = [
   'id', 'created_at', 'slug', 'titulo', 'categoria', 'estado', 'cuantia',
@@ -70,24 +70,42 @@ const CLASE_ESTADO = { 'Abierto': 'abierto', 'Próximamente': 'proximo', 'Cerrad
 const ORDEN_ESTADO = { 'Abierto': 0, 'Próximamente': 1, 'Cerrado': 2, 'Desconocido': 3 };
 
 // Guías estáticas escritas a mano en public/: se añaden al sitemap
-const PAGINAS_GUIAS = [
-  'guia-paro.html', 'guia-inscripcion-sae.html', 'guia-sae-sepe.html', 'guia-clave.html',
-  'guia-renta-minima-andalucia.html', 'guia-dependencia-discapacidad.html', 'guia-deduccion-maternidad.html',
-  'guia-cuidadoras-convenio.html', 'guia-complemento-hijos-pension.html', 'guia-viudedad.html'
-];
+const PAGINAS_GUIAS = ['guia-paro.html', 'guia-inscripcion-sae.html', 'guia-sae-sepe.html', 'guia-clave.html'];
 const FECHA_GUIAS = '2026-11-15';
-// Fecha de última revisión de las guías que no usan FECHA_GUIAS (para el <lastmod> del sitemap)
-const FECHAS_GUIAS = {
-  'guia-renta-minima-andalucia.html': '2026-11-27',
-  'guia-dependencia-discapacidad.html': '2026-11-27',
-  'guia-deduccion-maternidad.html': '2026-11-27',
-  'guia-cuidadoras-convenio.html': '2026-11-27',
-  'guia-complemento-hijos-pension.html': '2026-11-27',
-  'guia-viudedad.html': '2026-11-27'
-};
 
 // <title>, meta description y H1 fijados a mano para fichas concretas (por slug)
 const SEO_MANUAL = {
+  // --- Fichas de los vídeos de TikTok (insertadas con engine/src/insertar-guias-videos.js) ---
+  'renta-minima-insercion-social-andalucia': {
+    title: 'Renta Mínima de Inserción Social Andalucía 2026: 733 € y requisitos',
+    description: '¿Te han denegado el IMV? La Renta Mínima de la Junta: 733,60 € al mes de referencia para una persona sola. Requisitos, papeles y cómo pedirla.',
+    h1: 'Renta Mínima de Inserción Social en Andalucía (RMISA): cuánto es y cómo pedirla'
+  },
+  'dependencia-equivale-discapacidad': {
+    title: 'Dependencia = discapacidad: 33 % o 65 % con la nueva ley 4/2026',
+    description: 'Con la Ley 4/2026, la dependencia reconocida cuenta como discapacidad: grado I = 33 %, grados II y III = 65 %. Qué cambia y por qué no vale para Hacienda.',
+    h1: 'Si tienes la dependencia reconocida, ya cuentas como persona con discapacidad'
+  },
+  'deduccion-maternidad-100-euros': {
+    title: 'Deducción por maternidad: 100 € al mes también si cobrabas el paro',
+    description: 'Hasta 1.200 € al año (100 € al mes) por hijo menor de 3 años, también si cobrabas el paro o un subsidio al nacer. Requisitos y cómo pedir el abono anticipado.',
+    h1: 'Deducción por maternidad: 100 € al mes por tu hijo, aunque cobraras el paro'
+  },
+  'convenio-especial-cuidadores-no-profesionales': {
+    title: 'Cuidadoras de un familiar dependiente: cotiza gratis para tu pensión',
+    description: 'Si cuidas de un familiar con dependencia, el convenio especial de cuidadores te permite cotizar para tu jubilación sin pagar: la cuota la paga el Imserso.',
+    h1: 'Si cuidas de un familiar dependiente, puedes cotizar para tu pensión sin pagar'
+  },
+  'complemento-brecha-genero-pension': {
+    title: 'Complemento de la pensión por hijos 2026: 36,90 € al mes por hijo',
+    description: 'Si cobras una pensión desde 2021 y tienes hijos: 36,90 € al mes por hijo (hasta 4), en 14 pagas. Qué pensiones lo llevan y cómo pedirlo.',
+    h1: 'El extra de la pensión por cada hijo: 36,90 € al mes por hijo'
+  },
+  'pension-viudedad': {
+    title: 'Pensión de viudedad 2026: requisitos, cuantía y el plazo de 3 meses',
+    description: 'No hay plazo para pedirla, pero solo se paga 3 meses hacia atrás. 52 % de la base reguladora (60-70 % en algunos casos). Requisitos y cómo pedirla.',
+    h1: 'Pensión de viudedad: cómo pedirla y por qué no dejar pasar 3 meses'
+  },
   'subsidio-desempleo-agotamiento-prestacion': {
     title: 'Subsidio por agotamiento del paro 2026: 570 €, hasta 30 meses',
     description: 'Si agotas el paro: subsidio de 570 € los primeros 6 meses, 540 € y luego 480 €. Con hijos a cargo, hasta 30 meses. Pídelo en 15 días hábiles.',
@@ -321,8 +339,8 @@ const FRASES_A_QUITAR = [
 // La IA a veces escribe "El texto no indica…": suena a contenido automático (malo para AdSense).
 // Se reescribe para que hable de la información oficial, sin perder lo que dice la frase.
 const FRASES_A_REESCRIBIR = [
-  [/\bEl texto(?: de la página| oficial)? no (indica|detalla|concreta|explica|especifica|aclara|menciona|dice)\b/g, 'La información oficial no $1'],
-  [/\bel texto(?: de la página| oficial)? no (indica|detalla|concreta|explica|especifica|aclara|menciona|dice)\b/g, 'la información oficial no $1'],
+  [/\bEl texto(?: de la página| oficial)? no (indica|detalla|concreta|explica|especifica|aclara|menciona|dice|fija|recoge|da|incluye|aporta|precisa)\b/g, 'La información oficial no $1'],
+  [/\bel texto(?: de la página| oficial)? no (indica|detalla|concreta|explica|especifica|aclara|menciona|dice|fija|recoge|da|incluye|aporta|precisa)\b/g, 'la información oficial no $1'],
   [/\bEl texto no (lo|los|la|las) (detalla|indica|concreta|explica)\b/g, 'La información oficial no $1 $2'],
   [/\bel texto no (lo|los|la|las) (detalla|indica|concreta|explica)\b/g, 'la información oficial no $1 $2']
 ];
@@ -1674,7 +1692,7 @@ async function main() {
   if (hayPrivacidad) entradas.push({ loc: `${SITIO}/privacidad.html`, lastmod: null });
   for (const f of PAGINAS_GUIAS) {
     if (await existe(path.join(PUBLIC, f))) {
-      entradas.push({ loc: `${SITIO}/${f}`, lastmod: FECHAS_GUIAS[f] || FECHA_GUIAS });
+      entradas.push({ loc: `${SITIO}/${f}`, lastmod: FECHA_GUIAS });
     } else {
       advertencias.push(`Falta public/${f}: no se añade al sitemap.`);
     }
