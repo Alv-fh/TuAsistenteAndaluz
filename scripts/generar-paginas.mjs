@@ -70,11 +70,29 @@ const CLASE_ESTADO = { 'Abierto': 'abierto', 'Próximamente': 'proximo', 'Cerrad
 const ORDEN_ESTADO = { 'Abierto': 0, 'Próximamente': 1, 'Cerrado': 2, 'Desconocido': 3 };
 
 // Guías estáticas escritas a mano en public/: se añaden al sitemap
-const PAGINAS_GUIAS = ['guia-paro.html', 'guia-inscripcion-sae.html', 'guia-sae-sepe.html', 'guia-clave.html'];
+const PAGINAS_GUIAS = [
+  'guia-paro.html', 'guia-inscripcion-sae.html', 'guia-sae-sepe.html', 'guia-clave.html',
+  'guia-renta-minima-andalucia.html', 'guia-dependencia-discapacidad.html', 'guia-deduccion-maternidad.html',
+  'guia-cuidadoras-convenio.html', 'guia-complemento-hijos-pension.html', 'guia-viudedad.html'
+];
 const FECHA_GUIAS = '2026-11-15';
+// Fecha de última revisión de las guías que no usan FECHA_GUIAS (para el <lastmod> del sitemap)
+const FECHAS_GUIAS = {
+  'guia-renta-minima-andalucia.html': '2026-11-27',
+  'guia-dependencia-discapacidad.html': '2026-11-27',
+  'guia-deduccion-maternidad.html': '2026-11-27',
+  'guia-cuidadoras-convenio.html': '2026-11-27',
+  'guia-complemento-hijos-pension.html': '2026-11-27',
+  'guia-viudedad.html': '2026-11-27'
+};
 
 // <title>, meta description y H1 fijados a mano para fichas concretas (por slug)
 const SEO_MANUAL = {
+  'subsidio-desempleo-agotamiento-prestacion': {
+    title: 'Subsidio por agotamiento del paro 2026: 570 €, hasta 30 meses',
+    description: 'Si agotas el paro: subsidio de 570 € los primeros 6 meses, 540 € y luego 480 €. Con hijos a cargo, hasta 30 meses. Pídelo en 15 días hábiles.',
+    h1: 'Subsidio por agotamiento del paro: cuánto se cobra, cuánto dura y cómo pedirlo'
+  },
   'subsidio-mayores-52': {
     title: 'Subsidio para mayores de 52 años 2026: 480 € al mes hasta la jubilación',
     description: 'Subsidio de +52 en 2026: 480 € al mes hasta la jubilación, límite de ingresos de 915,75 € y cotización para tu pensión. Requisitos y cómo pedirlo.',
@@ -300,10 +318,20 @@ const FRASES_A_QUITAR = [
   /El texto de la página solo enumera las gestiones[^.\n]*\.?[ \t]*/gi
 ];
 
+// La IA a veces escribe "El texto no indica…": suena a contenido automático (malo para AdSense).
+// Se reescribe para que hable de la información oficial, sin perder lo que dice la frase.
+const FRASES_A_REESCRIBIR = [
+  [/\bEl texto(?: de la página| oficial)? no (indica|detalla|concreta|explica|especifica|aclara|menciona|dice)\b/g, 'La información oficial no $1'],
+  [/\bel texto(?: de la página| oficial)? no (indica|detalla|concreta|explica|especifica|aclara|menciona|dice)\b/g, 'la información oficial no $1'],
+  [/\bEl texto no (lo|los|la|las) (detalla|indica|concreta|explica)\b/g, 'La información oficial no $1 $2'],
+  [/\bel texto no (lo|los|la|las) (detalla|indica|concreta|explica)\b/g, 'la información oficial no $1 $2']
+];
+
 // Quita esas frases de cualquier texto (también dentro de listas y objetos anidados)
 function limpiarFrases(valor) {
   if (typeof valor === 'string') {
-    return FRASES_A_QUITAR.reduce((texto, re) => texto.replace(re, ''), valor).trim();
+    const limpio = FRASES_A_QUITAR.reduce((texto, re) => texto.replace(re, ''), valor);
+    return FRASES_A_REESCRIBIR.reduce((texto, [re, por]) => texto.replace(re, por), limpio).trim();
   }
   if (Array.isArray(valor)) {
     return valor.map(limpiarFrases).filter((v) => v !== '');
@@ -1646,7 +1674,7 @@ async function main() {
   if (hayPrivacidad) entradas.push({ loc: `${SITIO}/privacidad.html`, lastmod: null });
   for (const f of PAGINAS_GUIAS) {
     if (await existe(path.join(PUBLIC, f))) {
-      entradas.push({ loc: `${SITIO}/${f}`, lastmod: FECHA_GUIAS });
+      entradas.push({ loc: `${SITIO}/${f}`, lastmod: FECHAS_GUIAS[f] || FECHA_GUIAS });
     } else {
       advertencias.push(`Falta public/${f}: no se añade al sitemap.`);
     }
