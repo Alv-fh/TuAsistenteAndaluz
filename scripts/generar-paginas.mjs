@@ -1181,7 +1181,15 @@ function preguntasFrecuentes(t, ahora) {
     ? pasos.slice(0, 4).map((p, i) => `${i + 1}) ${p}`).join(' ')
     : (intro || (Array.isArray(g.como_solicitar) ? g.como_solicitar.join(' ') : g.como_solicitar));
   if (como) faq.push([`¿Cómo se solicita ${nombre}?`, recortar(como, 480)]);
-  return faq.filter(([, r]) => r && r.length > 3);
+  // En las preguntas frecuentes (y en su JSON-LD) no se muestran direcciones largas: el botón oficial ya está en la ficha
+  const sinUrls = (r) => String(r)
+    .replace(/(\b(?:en|a|desde|de)\s+)\(?https?:\/\/[^\s)]*[^\s).,;:]\)?/gi, '$1la web oficial')
+    .replace(/\s*\(?\bhttps?:\/\/[^\s)]*[^\s).,;:]\)?/g, '')
+    .replace(/\s*:\s*(?=[.;)]|$)/g, '')
+    .replace(/:\s*\./g, '.')
+    .replace(/\s+([.,;])/g, '$1')
+    .trim();
+  return faq.map(([p, r]) => [p, sinUrls(r)]).filter(([, r]) => r && r.length > 3);
 }
 
 function bloqueFaq(faq) {
