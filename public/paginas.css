@@ -548,3 +548,5 @@ a.taa-test-item:hover { border-color: var(--taa-acento); transform: translateY(-
 /* Bloque de compartir de arriba en las guías: separado del texto que sigue */
 .taa-ficha > .taa-compartir:not(.taa-compartir-test) { margin-bottom: 1.75rem; }
 .taa-cta + .taa-compartir { margin-bottom: 2.5rem; }
+/* Enlaces o palabras muy largas (URLs): que partan línea en vez de desbordar la ficha */
+.taa-ficha p, .taa-ficha li, .taa-ficha td, .taa-ficha a { overflow-wrap: anywhere; }

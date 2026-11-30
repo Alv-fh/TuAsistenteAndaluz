@@ -34,7 +34,7 @@ const SITIO = (process.env.SITE_URL || 'https://tuasistenteandaluz.es').replace(
 const NOMBRE = 'TuAsistenteAndaluz';
 // Páginas legales escritas a mano en public/legal/<slug>/index.html (el generador no las crea ni las borra)
 const PAGINAS_LEGALES = ['aviso-legal', 'privacidad', 'cookies', 'quienes-somos'];
-const DOMINIOS_OFICIALES = ['juntadeandalucia.es', 'boe.es', 'sepe.es', 'sepe.gob.es', 'seg-social.es', 'prestaciones.seg-social.es', 'sede.agenciatributaria.gob.es', 'sede.mscbs.gob.es', 'bonosocial.gob.es', 'miteco.gob.es', 'www.miteco.gob.es', 'seg-social.gob.es', 'lamoncloa.gob.es'];
+const DOMINIOS_OFICIALES = ['juntadeandalucia.es', 'boe.es', 'sepe.es', 'sepe.gob.es', 'seg-social.es', 'prestaciones.seg-social.es', 'sede.agenciatributaria.gob.es', 'sede.mscbs.gob.es', 'bonosocial.gob.es', 'miteco.gob.es', 'www.miteco.gob.es', 'seg-social.gob.es', 'lamoncloa.gob.es', 'junta-andalucia.es', 'imserso.gob.es', 'imserso.es'];
 
 const COLUMNAS = [
   'id', 'created_at', 'slug', 'titulo', 'categoria', 'estado', 'cuantia',
@@ -586,6 +586,8 @@ function enlazarUrlsExternas(texto) {
   return String(texto ?? '').split(/(https?:\/\/[^\s<>"']+)/g).map((parte, i) => {
     if (i % 2 === 0) return esc(parte);
     
+    // URL cortada por la IA ("https://sede.../procedimient..."): no se enlaza ni se muestra
+    if (/(?:\.\.\.|…)$/.test(parte)) return 'la web oficial';
     const limpia = parte.replace(/[.,;:!?)\]]+$/, '');
     const resto = parte.slice(limpia.length);
     const seguro = enlaceSeguro(limpia);
@@ -617,8 +619,8 @@ function listaDesdeTexto(valor) {
 // Consejos: un párrafo si hay uno solo, una lista si hay varios. Admite enlaces internos [texto](/ruta/).
 function bloqueConsejos(valor, slug) {
   const todas = [...listaDesdeTexto(valor), ...(CONSEJOS_EXTRA[slug] || [])];
-  if (todas.length > 1) return `<ul>${todas.map((c) => `<li>${enlazarInternos(c)}</li>`).join('')}</ul>`;
-  return `<p>${enlazarInternos(todas[0] ?? '')}</p>`;
+  if (todas.length > 1) return `<ul>${todas.map((c) => `<li>${enlazarUrls(c)}</li>`).join('')}</ul>`;
+  return `<p>${enlazarUrls(todas[0] ?? '')}</p>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1411,15 +1413,15 @@ function paginaFicha(t, ctx) {
   const secciones = g ? `
   <section>
     <h2>¿En qué consiste?</h2>
-    <p>${esc(g.que_es)}</p>
+    <p>${enlazarUrls(g.que_es)}</p>
   </section>
   ${requisitos.length ? `<section>
     <h2>Requisitos principales</h2>
-    <ul>${requisitos.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    <ul>${requisitos.map((r) => `<li>${enlazarUrls(r)}</li>`).join('')}</ul>
   </section>` : ''}
   <section>
     <h2>Plazos</h2>
-    <p>${esc(g.plazos || 'Consulta los plazos exactos en la web oficial.')}</p>
+    <p>${enlazarUrls(g.plazos || 'Consulta los plazos exactos en la web oficial.')}</p>
   </section>
   ${g.consejos || CONSEJOS_EXTRA[t.slug] ? `<section>
     <h2>💡 Consejos y avisos importantes</h2>

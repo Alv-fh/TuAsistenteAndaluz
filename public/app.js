@@ -44,7 +44,7 @@ function esc(valor) {
 }
 
 // Solo se crean botones "Ver en la web oficial" hacia estos dominios (y sus subdominios)
-const DOMINIOS_OFICIALES = ['juntadeandalucia.es', 'boe.es', 'sepe.es', 'sepe.gob.es', 'prestaciones.seg-social.es', 'imv.seg-social.es', 'sede.agenciatributaria.gob.es', 'sede.mscbs.gob.es', 'miteco.gob.es'];
+const DOMINIOS_OFICIALES = ['juntadeandalucia.es', 'junta-andalucia.es', 'boe.es', 'sepe.es', 'sepe.gob.es', 'seg-social.es', 'seg-social.gob.es', 'sede.agenciatributaria.gob.es', 'sede.mscbs.gob.es', 'miteco.gob.es', 'imserso.gob.es', 'imserso.es', 'lamoncloa.gob.es'];
 function enlaceSeguro(texto) {
   try {
     const u = new URL(texto);
@@ -173,7 +173,11 @@ function renderizarTramites(tramites) {
     if (tramite.cuantia) {
       const tagCuantia = crearElemento('span', 'flex items-center bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-400/10 dark:border-emerald-400/30 dark:text-emerald-300 px-2.5 py-1 rounded-md border shadow-sm font-bold');
       tagCuantia.appendChild(crearIconoSVG(ICONO_EURO));
-      tagCuantia.appendChild(document.createTextNode(tramite.cuantia));
+      // En la tarjeta, la cuantía va recortada (la completa está en la ficha y en el title)
+      const cuantia = String(tramite.cuantia);
+      const corta = cuantia.length > 60 ? cuantia.slice(0, 60).replace(/[\s,;:.(]+\S*$/, '') + '…' : cuantia;
+      tagCuantia.appendChild(document.createTextNode(corta));
+      if (corta !== cuantia) tagCuantia.title = cuantia;
       detalles.appendChild(tagCuantia);
     }
 

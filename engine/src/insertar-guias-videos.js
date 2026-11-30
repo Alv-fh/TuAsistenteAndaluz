@@ -9,7 +9,7 @@ const FICHAS = [
     slug: 'renta-minima-insercion-social-andalucia',
     titulo: 'Renta Mínima de Inserción Social en Andalucía (RMISA)',
     categoria: 'Ayudas',
-    cuantia: '733,60 € al mes de referencia para una persona sola (más según los miembros de la familia)',
+    cuantia: '733,60 € al mes (1 persona)',
     url_oficial: 'https://www.juntadeandalucia.es/export/drupaljda//Requisitos_Personas_titulares_beneficiarias.pdf',
     guia: {
       que_es: 'Es una prestación mensual de la Junta de Andalucía para familias sin ingresos suficientes. Es la puerta que queda si te han denegado el Ingreso Mínimo Vital. En 2026 la cuantía de referencia es de 733,60 € al mes para una persona sola, 953,68 € para 2 personas, 1.173,76 € para 3, 1.393,84 € para 4 y 1.613,92 € para 5 o más. A esa cifra se le restan los ingresos que ya tenga la familia.',
@@ -40,7 +40,7 @@ const FICHAS = [
     slug: 'dependencia-equivale-discapacidad',
     titulo: 'Dependencia reconocida = discapacidad: lo que cambia con la Ley 4/2026',
     categoria: 'Ayudas',
-    cuantia: 'Grado I = 33 % de discapacidad; grados II y III = 65 %',
+    cuantia: '33 % (grado I) o 65 % (grados II y III)',
     url_oficial: 'https://boe.es/boe/dias/2026/10/03/pdfs/BOE-A-2026-20528.pdf',
     guia: {
       que_es: 'Con la Ley 4/2026, de 1 de octubre (BOE del 3 de octubre de 2026), las personas con grado de dependencia reconocido se consideran también personas con discapacidad: el grado I equivale a un 33 % y los grados II y III a un 65 %. No hace falta pedirlo aparte. Ojo: no vale para Hacienda.',
@@ -63,7 +63,7 @@ const FICHAS = [
     slug: 'deduccion-maternidad-100-euros',
     titulo: 'Deducción por maternidad: 100 € al mes por hijo menor de 3 años (también si cobrabas el paro)',
     categoria: 'Ayudas',
-    cuantia: 'Hasta 1.200 € al año por hijo menor de 3 años (100 € al mes con abono anticipado)',
+    cuantia: '100 € al mes por hijo menor de 3 años',
     url_oficial: 'https://sede.agenciatributaria.gob.es/Sede/Ayuda/25Presentacion/100/8_8_2_1.html',
     guia: {
       que_es: 'Es una deducción de Hacienda de hasta 1.200 € al año por cada hijo menor de 3 años, que se puede cobrar por adelantado a razón de 100 € al mes. No es solo para madres que trabajan: también tienes derecho si cuando nació tu hijo cobrabas el paro o un subsidio.',
@@ -86,7 +86,7 @@ const FICHAS = [
     slug: 'convenio-especial-cuidadores-no-profesionales',
     titulo: 'Convenio especial de cuidadores no profesionales: cotiza gratis si cuidas de un familiar dependiente',
     categoria: 'Ayudas',
-    cuantia: '0 €: la cuota la paga el Imserso',
+    cuantia: 'Gratis: la cuota la paga el Imserso',
     url_oficial: 'https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/convenios+especiales/guia',
     guia: {
       que_es: 'Si has dejado de trabajar (o trabajas menos) para cuidar de un familiar en situación de dependencia, puedes firmar un convenio especial con la Seguridad Social para seguir cotizando. La cuota no la pagas tú: la abona el Imserso. Cuenta para tu jubilación y para la incapacidad permanente.',
@@ -110,7 +110,7 @@ const FICHAS = [
     slug: 'complemento-brecha-genero-pension',
     titulo: 'Complemento de la pensión por hijos: 36,90 € al mes por hijo',
     categoria: 'Ayudas',
-    cuantia: '36,90 € al mes por hijo (hasta 4 hijos), en 14 pagas',
+    cuantia: '36,90 € al mes por hijo (hasta 4)',
     url_oficial: 'https://revista.seg-social.es/-/guia-complemento-reducir-brecha-genero',
     guia: {
       que_es: 'Es un extra fijo que se suma a las pensiones contributivas de jubilación, incapacidad permanente o viudedad reconocidas a partir del 4 de febrero de 2021, por cada hijo. En 2026 son 36,90 € brutos al mes por hijo, hasta 4 hijos (147,60 €), en 14 pagas.',
@@ -133,7 +133,7 @@ const FICHAS = [
     slug: 'pension-viudedad',
     titulo: 'Pensión de viudedad: requisitos, cuánto se cobra y el plazo de 3 meses',
     categoria: 'Ayudas',
-    cuantia: '52 % de la base reguladora (60 % o 70 % en algunos casos)',
+    cuantia: '52 % de la base reguladora (hasta 70 %)',
     url_oficial: 'https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/paginas/2026/solicitar-pension-viudedad.aspx',
     guia: {
       que_es: 'Es la pensión de la Seguridad Social para el cónyuge o la pareja de hecho de una persona fallecida (y, con requisitos, personas divorciadas o separadas). Por norma es el 52 % de la base reguladora de la persona fallecida. Se puede pedir en cualquier momento, pero solo se paga con un máximo de 3 meses hacia atrás desde la solicitud.',

@@ -372,6 +372,13 @@ async function main() {
       try {
         const vacia = guiaVacia(fila);
 
+        // Fichas escritas a mano (origen = 'manual'): la IA no las reescribe salvo con --slug=X --forzar
+        if (fila.origen === 'manual' && !FORZAR) {
+          console.log('   Ficha manual: no se reanaliza con IA (usa --slug=X --forzar si quieres hacerlo).');
+          res.igual++;
+          continue;
+        }
+
         // Cooldown: una guía vacía que se revisó hace poco no se vuelve a intentar (salvo --forzar)
         if (vacia && !FORZAR && fila.revisado_en) {
           const hace = Date.now() - new Date(fila.revisado_en).getTime();
