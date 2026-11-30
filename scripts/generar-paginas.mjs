@@ -70,7 +70,8 @@ const CLASE_ESTADO = { 'Abierto': 'abierto', 'Próximamente': 'proximo', 'Cerrad
 const ORDEN_ESTADO = { 'Abierto': 0, 'Próximamente': 1, 'Cerrado': 2, 'Desconocido': 3 };
 
 // Guías estáticas escritas a mano en public/: se añaden al sitemap
-const PAGINAS_GUIAS = ['guia-paro.html', 'guia-inscripcion-sae.html', 'guia-sae-sepe.html', 'guia-clave.html'];
+const PAGINAS_GUIAS = ['guia-paro.html', 'guia-inscripcion-sae.html', 'guia-sae-sepe.html', 'guia-clave.html',
+  'guia-imv-o-renta-minima.html', 'guia-errores-paro.html', 'guia-cuidar-familiar-mayor.html', 'guias.html'];
 const FECHA_GUIAS = '2026-11-15';
 
 // <title>, meta description y H1 fijados a mano para fichas concretas (por slug)
