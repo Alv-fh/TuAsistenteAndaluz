@@ -346,9 +346,29 @@ const FRASES_A_REESCRIBIR = [
 ];
 
 // Quita esas frases de cualquier texto (también dentro de listas y objetos anidados)
+// Frases en las que la ficha reconoce que la fuente "no indica / no detalla" algo, o que hablan
+// del "texto oficial / disponible / que he recibido". Para AdSense son la marca de un resumen
+// automático sin valor ("Contenido de poco valor"), así que se quitan al generar la página.
+const VERBOS_NO = '(?:indica|indican|detalla|detallan|concreta|concretan|especifica|especifican|aclara|menciona|mencionan|dice|dicen|fija|recoge|recogen|da|incluye|aporta|precisa|explica|explican|desglosa|enumera|publica|ofrece|establece|describe)';
+const SUJETO_NO = '(?:(?:el|este|ese)\\s+texto(?:\\s+[\\wáéíóúñ]+){0,5}?|la\\s+información(?:\\s+(?:oficial|disponible|consultada|publicada))?|(?:la|esta|esa)\\s+(?:página|ficha|web)(?:\\s+(?:oficial|consultada|web|de\\s+origen))?|la\\s+fuente(?:\\s+oficial)?|la\\s+convocatoria\\s+consultada)';
+const RE_SIN_DATO = new RegExp(`\\b${SUJETO_NO}\\s+(?:no|tampoco)\\s+(?:(?:lo|los|la|las|le|les|aquí|ahora|todavía|aún)\\s+)?${VERBOS_NO}\\b`, 'i');
+const RE_META = /\b(?:(?:el|este|ese|del|en el)\s+texto\s+(?:oficial|disponible|consultado|facilitado|que\s+he\s+recibido)|texto\s+que\s+he\s+recibido)\b/i;
+const RE_PARENTESIS_SIN_DATO = new RegExp(`\\s*\\([^()]*(?:\\b${SUJETO_NO}\\s+(?:no|tampoco)\\s+|${RE_META.source})[^()]*\\)`, 'gi');
+const RE_COLA_SIN_DATO = new RegExp(`,?\\s*(?:pero|aunque|y|así que)\\s+(?:esta\\s+página\\s+|la\\s+ficha\\s+)?no\\s+(?:(?:lo|los|la|las)\\s+)?${VERBOS_NO}\\b[^.;]*`, 'gi');
+
+function quitarFrasesSinDato(texto) {
+  return texto.split('\n').map((linea) => {
+    const l = linea.replace(RE_PARENTESIS_SIN_DATO, '').replace(RE_COLA_SIN_DATO, '');
+    const frases = l.split(/(?<=[.!?…])\s+(?=[¿¡"'«(]?[A-ZÁÉÍÓÚÑ0-9])/);
+    return frases
+      .filter((f) => !RE_SIN_DATO.test(f) && !(RE_META.test(f) && !/https?:\/\//.test(f)))
+      .join(' ').replace(/\s+([.,;])/g, '$1').trim();
+  }).filter((l) => l && !/^\d{1,2}[.)]?\s*$/.test(l)).join('\n');
+}
+
 function limpiarFrases(valor) {
   if (typeof valor === 'string') {
-    const limpio = FRASES_A_QUITAR.reduce((texto, re) => texto.replace(re, ''), valor);
+    const limpio = quitarFrasesSinDato(FRASES_A_QUITAR.reduce((texto, re) => texto.replace(re, ''), valor));
     return FRASES_A_REESCRIBIR.reduce((texto, [re, por]) => texto.replace(re, por), limpio).trim();
   }
   if (Array.isArray(valor)) {
