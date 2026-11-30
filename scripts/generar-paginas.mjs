@@ -391,6 +391,9 @@ function normalizarRegistro(r) {
     ...r,
     perfil: perfil && typeof perfil === 'object' ? perfil : null,
     guia: guia && typeof guia === 'object' ? limpiarFrases(guia) : null,
+    ...Object.fromEntries(['fecha_cierre', 'fecha_apertura', 'proxima_apertura', 'cuantia']
+      .filter((k) => typeof r[k] === 'string')
+      .map((k) => [k, r[k].replace(/\s+(?:en|según)\s+(?:el|la)\s+(?:texto|información|página)(?:\s+(?:oficial|disponible|consultad[oa]))?/gi, '').trim()])),
     fuentes_extra: Array.isArray(extra) ? extra.filter((x) => typeof x === 'string') : []
   };
 }
